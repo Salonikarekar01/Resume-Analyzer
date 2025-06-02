@@ -1,11 +1,11 @@
+'use client'; 
+
 import React from 'react';
 import styled from 'styled-components';
 
 const Loader = () => {
   return (
-
-        <div >
-
+    <StyledWrapper>
       <div className="spinner">
         <div />
         <div />
@@ -14,17 +14,21 @@ const Loader = () => {
         <div />
         <div />
       </div>
-      </div>
-
+    </StyledWrapper>
   );
-}
+};
 
 const StyledWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   .spinner {
     width: 70.4px;
     height: 70.4px;
     --clr: #4c1d95;
     --clr-alpha: rgba(196, 181, 253, 0.2);
+    position: relative;
     animation: spinner 1.6s infinite ease;
     transform-style: preserve-3d;
   }
@@ -77,6 +81,7 @@ const StyledWrapper = styled.div`
     100% {
       transform: rotate(45deg) rotateX(-385deg) rotateY(385deg);
     }
-  }`;
+  }
+`;
 
 export default Loader;

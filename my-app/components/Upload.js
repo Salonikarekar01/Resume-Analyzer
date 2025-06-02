@@ -11,7 +11,7 @@ const UploadSection = () => {
 
   const handleFileClick = () => {
     if (inputRef.current) {
-      inputRef.current.value = null; // ✅ Prevents same file from not triggering onChange
+      inputRef.current.value = null; // Reset input to allow same file re-select
       inputRef.current.click();
     }
   };
@@ -48,7 +48,11 @@ const UploadSection = () => {
             
           >
             <div className="absolute flex flex-col items-center pointer-events-none">
-              <img alt="File Icon" className="mb-3" src="https://img.icons8.com/dusk/64/000000/file.png" />
+              <img
+                alt="File Icon"
+                className="mb-3"
+                src="https://img.icons8.com/dusk/64/000000/file.png"
+              />
               <span className="block text-gray-500 font-semibold">Drag & drop your Resume here</span>
               <span className="block text-gray-400 font-normal mt-1">or click to upload</span>
             </div>
@@ -61,19 +65,20 @@ const UploadSection = () => {
             />
           </div>
 
-          <div className="mt-4 flex justify-center gap-4 flex-wrap">
-
-              <input
-                type="text"
-                placeholder="Enter your prompt"
-                className="custom-input"
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-              />
-              <button className="cssbuttons-io-button" onClick={handleSubmit} type="button">
-                <span>Upload</span>
-              </button>
-          </div>
+          <StyledWrapper >
+            <div className="mt-4 flex justify-center gap-4 flex-wrap" >
+            <input
+              type="text"
+              placeholder="Enter your prompt"
+              className="custom-input"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+            />
+            <button className="cssbuttons-io-button" onClick={handleSubmit} type="button">
+              <span>Upload</span>
+            </button>
+            </div>
+          </StyledWrapper>
         </div>
       </div>
     </div>

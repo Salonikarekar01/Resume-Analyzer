@@ -5,7 +5,7 @@ import requests
 import json
 import os
 
-API_KEY = os.getenv("OPENROUTER_API_KEY", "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")  # Replace with yours
+API_KEY = os.getenv("OPENROUTER_API_KEY", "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")
 headers = {
     "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json"
@@ -48,26 +48,32 @@ def main():
         for label, model_id in models.items():
             full_prompt = f"""You are a helpful and critical resume analyzer for software engineering jobs.
 
-        User Prompt:
-        {prompt}
+User Prompt:
+{prompt}
 
-        Now follow these instructions and improve the resume below.
+Now follow these instructions and improve the resume below.
 
-        Instructions:
-        1. Highlight missing skills or outdated technologies.
-        2. Identify any formatting or structural improvements.
-        3. Suggest stronger action verbs or measurable achievements.
-        4. Point out grammar or clarity issues.
-        5. Recommend overall improvements to make the resume more job-ready.
+Instructions:
+1. Highlight missing skills or outdated technologies.
+2. Identify any formatting or structural improvements.
+3. Suggest stronger action verbs or measurable achievements.
+4. Point out grammar or clarity issues.
+5. Recommend overall improvements to make the resume more job-ready.
 
-        Resume:
-        {resume_text}
-        """
+Resume:
+{resume_text}
+"""
             results[label] = query_openrouter(model_id, full_prompt)
 
+        output = {
+            "resume": resume_text,
+            "Mistral 7B": results["Mistral 7B"],
+            "LLaMA 3 8B": results["LLaMA 3 8B"]
+        }
 
-        print(json.dumps(results))
-        sys.stdout.flush()  # 🔧 Ensure full output
+        print(json.dumps(output))
+        sys.stdout.flush()
+
     except Exception as e:
         print(f"Error: {str(e)}", file=sys.stderr)
         sys.exit(1)

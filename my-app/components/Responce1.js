@@ -13,7 +13,7 @@ const Responce1 = ({ resumeText, llm1_output }) => {
         </div>
         <div className="bg-purple-500/10 p-4 w-1/2 rounded-lg overflow-y-auto">
           <p className='font-bold text-xl text-center text-purple-800 mb-2'>LLM Output</p>
-          <div className="text-sm text-gray-800 h-fill whitespace-pre-wrap">
+          <div className="text-l text-gray-800 h-fill whitespace-pre-wrap">
             <ReactMarkdown>{llm1_output}</ReactMarkdown>
           </div>
 
