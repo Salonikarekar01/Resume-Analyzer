@@ -1,4 +1,5 @@
 'use client';
+
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useRouter } from 'next/navigation';
@@ -11,19 +12,17 @@ const UploadSection = () => {
 
   const handleFileClick = () => {
     if (inputRef.current) {
-      inputRef.current.value = null; // Reset input to allow same file re-select
+      inputRef.current.value = null;
       inputRef.current.click();
     }
   };
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setSelectedFile(file);
-    }
+    if (file) setSelectedFile(file);
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     if (!selectedFile || !prompt) {
       alert('Please upload a resume and enter a prompt.');
       return;
@@ -44,9 +43,10 @@ const UploadSection = () => {
       <div className="md:flex">
         <div className="w-full p-3">
           <div
-            className="relative h-48 rounded-lg border-2 border-purple-500 bg-gray-50 flex justify-center items-center shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
+            className="relative h-48  border-2 border-purple-500 bg-gray-50 flex justify-center items-center shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out"
             
           >
+
             <div className="absolute flex flex-col items-center pointer-events-none">
               <img
                 alt="File Icon"
@@ -56,6 +56,7 @@ const UploadSection = () => {
               <span className="block text-gray-500 font-semibold">Drag & drop your Resume here</span>
               <span className="block text-gray-400 font-normal mt-1">or click to upload</span>
             </div>
+            
             <input
               type="file"
               ref={inputRef}
@@ -63,34 +64,29 @@ const UploadSection = () => {
               className="h-full w-full opacity-0 cursor-pointer"
               accept=".pdf"
             />
+
           </div>
 
-          <StyledWrapper >
-            <div className="mt-4 flex justify-center gap-4 flex-wrap" >
+          <div className="mt-4 flex justify-center gap-4 flex-wrap">
             <input
               type="text"
               placeholder="Enter your prompt"
-              className="custom-input"
+              className="custom-input text-black py-2 px-4  rounded-2xl w-100 bg-white"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
             />
-            <button className="cssbuttons-io-button" onClick={handleSubmit} type="button">
+            <button className="cssbuttons-io-button text-white py-1 px-2 rounded-lg bg-purple-500 cursor-pointer" onClick={handleSubmit} type="button">
               <span>Upload</span>
             </button>
-            </div>
-          </StyledWrapper>
+          </div>
         </div>
       </div>
+      <StyleFix />
     </div>
   );
 };
 
-const StyledWrapper = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-
+const StyleFix = styled.div`
   .cssbuttons-io-button {
     padding: 0.8em 1.5em;
     background: linear-gradient(0deg, rgb(120, 47, 255), rgb(185, 132, 255));

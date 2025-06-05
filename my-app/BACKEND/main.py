@@ -46,19 +46,28 @@ def main():
 
         results = {}
         for label, model_id in models.items():
-            full_prompt = f"""You are a helpful and critical resume analyzer for software engineering jobs.
+            full_prompt = f"""You are an expert resume reviewer for software engineering roles.
+
+Your task is to critically analyze the following resume and identify only the areas that need improvement.
+
+Respond with **clear bullet points only** and do NOT rewrite or revise the resume.
+
+Your suggestions should include:
+
+1. Missing technical skills or outdated technologies.
+2. Formatting or structural issues.
+3. Weak or vague phrases that can be improved.
+4. Grammar or clarity issues.
+5. Anything that can make the resume more job-ready or impactful.
+
+Do NOT rewrite the resume.
+Do NOT summarize it.
+Just give actionable improvement points as bullet points.
+
+---
 
 User Prompt:
 {prompt}
-
-Now follow these instructions and improve the resume below.
-
-Instructions:
-1. Highlight missing skills or outdated technologies.
-2. Identify any formatting or structural improvements.
-3. Suggest stronger action verbs or measurable achievements.
-4. Point out grammar or clarity issues.
-5. Recommend overall improvements to make the resume more job-ready.
 
 Resume:
 {resume_text}
@@ -71,7 +80,7 @@ Resume:
             "LLaMA 3 8B": results["LLaMA 3 8B"]
         }
 
-        print(json.dumps(output))
+        print(json.dumps(output, indent=2))
         sys.stdout.flush()
 
     except Exception as e:
@@ -80,3 +89,4 @@ Resume:
 
 if __name__ == "__main__":
     main()
+# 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
