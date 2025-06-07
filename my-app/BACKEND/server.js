@@ -88,4 +88,37 @@ app.post('/generate-resume', (req, res) => {
   });
 });
 
+app.post('/create-resume', (req, res) => {
+  const jsonPath = path.join(__dirname, `user_input_${Date.now()}.json`);
+  fs.writeFileSync(jsonPath, JSON.stringify(req.body), 'utf-8');
+
+  const python = spawn('python', ['create_resume.py', jsonPath]);
+
+  let output = '', error = '';
+
+  python.stdout.on('data', chunk => output += chunk.toString());
+  python.stderr.on('data', chunk => error += chunk.toString());
+
+  python.on('close', (code) => {
+    fs.unlinkSync(jsonPath);
+
+    if (code !== 0) {
+      console.error("⚠ Python error:", error);
+      return res.status(500).json({ error: 'Resume generation failed' });
+    }
+
+    try {
+      const parsed = JSON.parse(output);
+      res.json({
+        text: parsed.text,
+        pdf: parsed.pdf
+      });
+    } catch (err) {
+      console.error("⚠ JSON parsing error:", err.message);
+      return res.status(500).json({ error: 'Failed to parse output' });
+    }
+  });
+});
+
+
 app.listen(8000, () => console.log('🚀 Server running at http://localhost:8000'));

@@ -78,7 +78,7 @@ const SuggestionsPage = () => {
         <div className='flex justify-center items-center' >
           <Loader />
           </div>
-          <span className="text-purple-900 font-bold text-xl mt-9 animate-pulse">
+          <span className="text-purple-900 font-bold text-center text-xl mt-9 animate-pulse">
             Analyzing resume...
           </span>
         </div>

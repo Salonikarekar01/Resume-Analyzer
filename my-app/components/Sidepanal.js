@@ -12,6 +12,7 @@ const Sidepanal = () => {
         <form action="">
           <Upload />
         </form>
+        <Link href="/Createresume" className="underline font-light mb-7">Generate Resume</Link>
         <Link href="/about" className="underline font-light mb-7">About Us</Link>
 
       </div>
