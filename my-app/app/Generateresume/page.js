@@ -73,14 +73,24 @@ const GenerateResumePage = () => {
       <pre className="whitespace-pre-wrap text-sm text-gray-800 bg-gray-50 p-3 rounded-md border border-gray-200 mb-4">
         <ReactMarkdown>{resume}</ReactMarkdown>
       </pre>
-      <a
-        href={pdf}
-        download
-        onClick={() => handleDownload(title)}
+      <button
+        onClick={async () => {
+          const res = await fetch(pdf); // PDF URL from the backend
+          const blob = await res.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${title.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.URL.revokeObjectURL(url);
+          handleDownload(title); // optional alert
+        }}
         className="inline-block px-4 py-2 bg-purple-700 text-white rounded hover:bg-purple-800 transition"
       >
         ⬇️ Download PDF
-      </a>
+      </button>
     </div>
   );
 
